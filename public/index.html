@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5d4b">
+  <title>दुकान बोल · Dukaan Bol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>दुकान बोल</h1>
+    <p class="sub">बोलिए, हिसाब अपने आप लिख जाएगा</p>
+  </div>
+  <button id="resetBtn" class="ghost small" title="डेमो डेटा वापस लाएँ">डेमो रीसेट</button>
+</header>
+
+<main>
+  <section id="deliveryBanner" class="banner" hidden></section>
+
+  <section class="stage">
+    <div id="reply" class="reply idle" aria-live="polite">
+      <div id="replyIcon" class="icon" aria-hidden="true">🎙️</div>
+      <div id="replyText" class="say">माइक दबाएँ और बोलें</div>
+      <div id="replyDetail" class="detail"></div>
+      <a id="waLink" class="wa" target="_blank" rel="noopener" hidden>व्हाट्सऐप खोलें</a>
+      <div id="choices" class="choices" hidden></div>
+      <div id="yesno" class="yesno" hidden>
+        <button id="yesBtn" class="yes">हाँ</button>
+        <button id="noBtn" class="no">नहीं</button>
+      </div>
+    </div>
+
+    <button id="mic" class="mic" aria-label="बोलने के लिए दबाएँ">
+      <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.59A6 6 0 0 0 18 11.5Z"/></svg>
+    </button>
+    <div id="micHint" class="hint">बोलने के लिए दबाएँ</div>
+
+    <form id="typedForm" class="typed">
+      <label for="typed" class="lbl">आपने कहा (बदल सकते हैं)</label>
+      <div class="row">
+        <input id="typed" type="text" autocomplete="off" placeholder="जैसे: Glow Salon ka kitna baaki hai">
+        <button type="submit" class="go">भेजें</button>
+      </div>
+    </form>
+
+    <div class="tools">
+      <button id="undoBtn" class="ghost">↩ पिछली एंट्री हटाएँ</button>
+    </div>
+  </section>
+
+  <section class="examples">
+    <h2>ऐसे बोलकर देखें</h2>
+    <div id="chips" class="chips"></div>
+  </section>
+
+  <section class="lists">
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="khata">खाता</button>
+      <button class="tab" data-tab="stock">स्टॉक</button>
+      <button class="tab" data-tab="deliv">डिलीवरी</button>
+    </nav>
+    <div id="tab-khata" class="panel"></div>
+    <div id="tab-stock" class="panel" hidden></div>
+    <div id="tab-deliv" class="panel" hidden></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

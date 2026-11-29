@@ -1,0 +1,14 @@
+services:
+  dukaan-bol:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - TZ_OFFSET_MIN=${TZ_OFFSET_MIN:-330}
+      - BIG_AMOUNT=${BIG_AMOUNT:-100000}
+    volumes:
+      - dukaan-data:/app/data
+    restart: unless-stopped
+volumes:
+  dukaan-data:

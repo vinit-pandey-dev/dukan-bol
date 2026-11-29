@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mic test</title>
+<style>body{font:18px system-ui;max-width:640px;margin:24px auto;padding:0 16px}button{font-size:22px;padding:16px 28px;border-radius:12px;border:0;background:#0b5d4b;color:#fff}pre{background:#f3f1ea;padding:12px;border-radius:10px;white-space:pre-wrap;min-height:160px}</style></head>
+<body>
+<h2>Dukaan Bol: mic test (hi-IN)</h2>
+<p>1. Close every other tab that uses the mic (the Google speech demo, Meet, etc.).<br>2. Click the button. If Chrome asks for the microphone, click <b>Allow</b>.<br>3. Speak Hindi right away.</p>
+<button id="b">🎙 Start test</button>
+<pre id="log">waiting…</pre>
+<script>
+const log = (t) => { document.getElementById('log').textContent += '\n' + new Date().toLocaleTimeString() + '  ' + t; };
+document.getElementById('log').textContent = 'SpeechRecognition available: ' + !!(window.SpeechRecognition || window.webkitSpeechRecognition) + '\nsecure context: ' + window.isSecureContext;
+document.getElementById('b').onclick = async () => {
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const tr = st.getAudioTracks()[0];
+    log('mic permission OK, device: ' + tr.label);
+    tr.stop();
+  } catch (e) { log('getUserMedia FAILED: ' + e.name + ' (permission blocked or no mic)'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const r = new SR(); r.lang = 'hi-IN'; r.interimResults = true; r.continuous = false;
+  ['start','audiostart','soundstart','speechstart','speechend','soundend','audioend','end','nomatch'].forEach((n) => r.addEventListener(n, () => log('event: ' + n)));
+  r.onerror = (e) => log('ERROR: ' + e.error);
+  r.onresult = (e) => log('RESULT: ' + e.results[e.results.length - 1][0].transcript + (e.results[e.results.length-1].isFinal ? '  (final)' : ''));
+  r.start(); log('started, speak now…');
+};
+</script></body></html>
