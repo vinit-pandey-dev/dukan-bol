@@ -22,9 +22,27 @@ Open **http://localhost:3000** in **Chrome or Edge**. That's it.
 - **No API keys, no `.env` file needed.** `.env.example` lists the few optional settings.
 - Demo data is pre-loaded: 3 salons, 1 customer, 5 products.
 - No Docker? `node server.js` also works (Node 18+, zero npm dependencies).
-- Run the tests: `node test/run.js` (177 checks, including 44 spoken sentences).
+- Run the tests: `node test/run.js` .
 
 > **Microphone:** the browser's built-in speech recognition works on `localhost` or HTTPS, in Chrome/Edge, and needs an internet connection (the browser sends audio to its own speech service). If the mic is blocked or unsupported, the app shows a clear message and everything still works by typing, or by tapping the example sentences.
+
+## Environment variables and API keys
+
+**No API keys are needed, and no `.env` file is needed.** The app starts with `docker compose up` and shows its main screen without any secrets. Nothing in this project calls a paid or keyed service, so there is no "key not set" state to worry about.
+
+Every environment variable is optional and is listed with placeholder values in [`.env.example`](.env.example):
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PORT` | `3000` | Port the app listens on (docker-compose maps `3000:3000`) |
+| `TZ_OFFSET_MIN` | `330` | Minutes ahead of UTC, used to decide what "kal" (tomorrow) means. 330 = India |
+| `BIG_AMOUNT` | `100000` | Amounts at or above this ask an extra "pakka likhun?" confirmation |
+| `LANG_CODE` | `hi` | Language file in `src/lang/` (only Hindi ships today) |
+| `DATA_DIR` | `/app/data` in Docker | Folder for the JSON data file (kept in a Docker volume) |
+
+To change a value, copy `.env.example` to `.env` and edit it (optional), or set it in `docker-compose.yml`. Do not commit real secrets.
+
+Speech recognition and speech output use the browser's built-in Web Speech API by default, which needs no key.
 
 ## How a conversation works
 
